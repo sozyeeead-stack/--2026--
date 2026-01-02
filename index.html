@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 المتجر الذكي - Smart Store AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-500: #2563EB;
+            --primary-700: #1D4ED8;
+            --action-500: #F97316;
+            --action-600: #EA580C;
+            --success: #10B981;
+            --error: #EF4444;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --bg-primary: #FFFFFF;
+            --bg-surface: #F8FAFC;
+            --border: #E2E8F0;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-hover: 0 10px 15px -3px rgba(37, 99, 235, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Almarai', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-500);
+            text-decoration: none;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 20px 0 50px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            direction: rtl;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            font-size: 20px;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-surface);
+            color: var(--primary-500);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: var(--error);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-surface) 0%, #E0F2FE 100%);
+            padding: 80px 0;
+            margin-bottom: 64px;
+        }
+
+        .hero-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Almarai', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .cta-btn {
+            background: var(--primary-500);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        /* AI Status Banner */
+        .ai-banner {
+            background: linear-gradient(90deg, var(--success) 0%, var(--primary-500) 100%);
+            color: white;
+            padding: 16px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .ai-banner-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .ai-icon {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Product Grid */
+        .products-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            margin-bottom: 64px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-family: 'Almarai', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .filter-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .ai-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .product-category {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stars {
+            color: #FBBF24;
+        }
+
+        .rating-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-500);
+        }
+
+        .old-price {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background: var(--error);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: var(--action-500);
+            color: white;
+            border: none;
+            padding: 12-radius: 8px;
+            borderpx;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--action-600);
+        }
+
+        /* AI Insights */
+        .insights-section {
+            background: var(--bg-surface);
+            padding: 64px 0;
+            margin-bottom: 64px;
+        }
+
+        .insights-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .insights-title {
+            text-align: center;
+            font-family: 'Almarai', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 48px;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .insight-card {
+            background: var(--bg-primary);
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .insight-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--primary-500);
+        }
+
+        .insight-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .insight-description {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .insight-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 64px 0 32px;
+        }
+
+        .footer-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .footer-section a {
+            color: #94A3B8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 32px;
+            text-align: center;
+            color: #94A3B8;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 16px;
+            }
+
+            .search-bar {
+                margin: 0 16px;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding: 0 16px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 16px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Chat Bot */
+        .chat-bot {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 1000;
+        }
+
+        .chat-btn {
+            background: var(--primary-500);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: var(--shadow-hover);
+            transition: all 0.3s ease;
+        }
+
+        .chat-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            width: 350px;
+            height: 400px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-hover);
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 16px;
+            background: var(--primary-500);
+            color: white;
+            border-radius: 16px 16px 0 0;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .chat-input {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            direction: rtl;
+        }
+    </style>
+</head>
+<body>
+    <!-- AI Status Banner -->
+    <div class="ai-banner">
+        <div class="ai-banner-content">
+            <i class="fas fa-robot ai-icon"></i>
+            <span>🤖 الروبوت الذكي يعمل حالياً - يحلل السوق ويختار أفضل المنتجات لك</span>
+            <span>⏱️ آخر تحديث: الآن</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">🤖 المتجر الذكي</a>
+            
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="ابحث عن المنتجات الذكية...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="icon-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>مرحباً بك في المتجر الذكي</h1>
+                <p>منصة تجارة إلكترونية مدعومة بالذكاء الاصطناعي تختار لك أفضل المنتجات تلقائياً بناءً على تحليل السوق والطلب</p>
+                <button class="cta-btn" onclick="scrollToProducts()">استكشف المنتجات الذكية</button>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-shopping-cart" style="font-size: 64px; color: var(--primary-500);"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">المنتجات المختارة بواسطة الذكاء الاصطناعي</h2>
+            <button class="filter-btn" onclick="openFilters()">
+                <i class="fas fa-filter"></i> تصفية ذكية
+            </button>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- المنتجات ستتم إضافتها بواسطة JavaScript -->
+        </div>
+    </section>
+
+    <!-- AI Insights -->
+    <section class="insights-section">
+        <div class="insights-container">
+            <h2 class="insights-title">إحصائيات الذكاء الاصطناعي</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-icon">🎯</div>
+                    <h3 class="insight-title">دقة التوقعات</h3>
+                    <p class="insight-description">نسبة نجاح الروبوت في اختيار المنتجات الرابحة</p>
+                    <div class="insight-value" id="accuracyRate">94.2%</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">💰</div>
+                    <h3 class="insight-title">الربح المتوقع</h3>
+                    <p class="insight-description">متوسط الربح من المنتجات المختارة هذا الشهر</p>
+                    <div class="insight-value" id="profitEstimate">$12,847</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">📈</div>
+                    <h3 class="insight-title">نمو المبيعات</h3>
+                    <p class="insight-description">معدل نمو المبيعات مقارنة بالشهر الماضي</p>
+                    <div class="insight-value" id="salesGrowth">+28.5%</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">⭐</div>
+                    <h3 class="insight-title">رضا العملاء</h3>
+                    <p class="insight-description">متوسط تقييم المنتجات من العملاء</p>
+                    <div class="insight-value" id="customerSatisfaction">4.8/5</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🤖 المتجر الذكي</h3>
+                    <p>منصة تجارة إلكترونية مدعومة بالذكاء الاصطناعي لاختيار أفضل المنتجات تلقائياً</p>
+                </div>
+                <div class="footer-section">
+                    <h3>المنتجات</h3>
+                    <a href="#">إلكترونيات</a>
+                    <a href="#">منزل وديكور</a>
+                    <a href="#">أزياء</a>
+                    <a href="#">كتب</a>
+                </div>
+                <div class="footer-section">
+                    <h3>خدمة العملاء</h3>
+                    <a href="#">اتصل بنا</a>
+                    <a href="#">سياسة الإرجاع</a>
+                    <a href="#">شحن مجاني</a>
+                    <a href="#">الضمان</a>
+                </div>
+                <div class="footer-section">
+                    <h3>الحساب</h3>
+                    <a href="#">تسجيل الدخول</a>
+                    <a href="#">إنشاء حساب</a>
+                    <a href="#">طلباتي</a>
+                    <a href="#">المفضلة</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 المتجر الذكي. جميع الحقوق محفوظة. مدعوم بالذكاء الاصطناعي 🤖</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Bot -->
+    <div class="chat-bot">
+        <button class="chat-btn" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <i class="fas fa-robot"></i> مساعد ذكي
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div style="margin-bottom: 16px;">
+                    <strong>الروبوت:</strong> مرحباً! أنا مساعدك الذكي. كيف يمكنني مساعدتك في اختيار أفضل المنتجات؟
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="اكتب رسالتك..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendMessage()" style="background: var(--primary-500); color: white; border: none; padding: 8px 16px; border-radius: 8px;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="store.js"></script>
+</body>
+</html>
